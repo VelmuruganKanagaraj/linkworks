@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <h1>Browse Courses</h1>
+    <div class="lw-filter-bar">
+      <input type="text" id="courseSearch" placeholder="Search by subject or title..." onkeyup="filterCourses()">
+    </div>
+    <div class="lw-card-grid" id="courseList">
+      {% for c in courses %}
+        <article class="lw-card lw-course-card" data-search="{{ c.title }} {{ c.tech }} {{ c.instructor_name }}">
+          <h2>{{ c.title }}</h2>
+          <p class="lw-tag">{{ c.tech }} · {{ c.level }}</p>
+          <p>Duration: {{ c.duration_weeks }} weeks</p>
+          <p>Course Fee: ₹{{ c.price }}</p>
+          <p class="lw-muted">Instructor: {{ c.instructor_name }}</p>
+          <p>{{ c.description }}</p>
+          {% if user and user.role == 'student' %}
+            <a href="{{ url_for('course_checkout', course_id=c.id) }}" class="lw-btn lw-btn-primary">Enroll &amp; Pay (Demo)</a>
+          {% elif not user %}
+            <span class="lw-muted">Log in as a student to enroll.</span>
+          {% else %}
+            <span class="lw-muted">Only students can enroll.</span>
+          {% endif %}
+        </article>
+      {% else %}
+        <p>No courses available.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

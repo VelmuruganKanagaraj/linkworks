@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <h1>Notifications</h1>
+    <p class="lw-muted">Enrollment notifications from your students.</p>
+    <ul class="lw-list-plain">
+      {% for n in notifications %}
+        <li>
+          <strong>{{ n.student_name }}</strong> enrolled for <strong>{{ n.course_title }}</strong>
+          <span class="lw-muted">({{ n.student_email }} · {{ n.created_at }})</span>
+        </li>
+      {% else %}
+        <li>No notifications yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

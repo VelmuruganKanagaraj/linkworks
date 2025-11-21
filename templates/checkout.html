@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <h1>Enroll &amp; Pay – {{ course.title }}</h1>
+    <div class="lw-grid-two">
+      <div class="lw-card">
+        <h2>Course Details</h2>
+        <p><strong>Subject:</strong> {{ course.tech }}</p>
+        <p><strong>Level:</strong> {{ course.level }}</p>
+        <p><strong>Duration:</strong> {{ course.duration_weeks }} weeks</p>
+        <p><strong>Course Fee:</strong> ₹{{ course.price }}</p>
+        <p><strong>Instructor:</strong> {{ course.instructor_name }}</p>
+      </div>
+      <div class="lw-card">
+        <h2>Payment Integration (Demo)</h2>
+        <p class="lw-muted">
+          Click the button below to simulate a successful payment and create an enrollment record so
+          the instructor gets your details.
+        </p>
+        <a href="{{ url_for('enroll_course', course_id=course.id) }}" class="lw-btn lw-btn-primary">
+          Simulate Payment &amp; Enroll
+        </a>
+        <p class="lw-muted" style="margin-top:0.5rem;">
+          * Only students can enroll in a course.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

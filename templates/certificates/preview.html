@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <h1>Certificate Preview</h1>
+    <p class="lw-muted">
+      This is a screen preview. The generated PDF/PNG will follow this style and content.
+    </p>
+
+    <div class="cert-preview cert-preview-{{ style }}">
+      <div class="cert-inner">
+        <img src="{{ url_for('static', filename='img/logo-linkworks.png') }}" class="cert-logo" alt="Logo">
+        {% if style == 'modern_blue' %}
+          <h2>Linkworks Certificate of Completion</h2>
+        {% else %}
+          <h2>Certificate of Excellence</h2>
+        {% endif %}
+        <p class="cert-sub">This is proudly presented to</p>
+        <p class="cert-name">{{ student_name }}</p>
+        <p class="cert-body">for successfully completing the course</p>
+        <p class="cert-course">"{{ course_title }}"</p>
+        <div class="cert-footer">
+          <div class="cert-left">
+            <span>Date: {{ issue_date }}</span>
+            <span>Preview ID: {{ cert_id }}</span>
+          </div>
+          <div class="cert-right">
+            <div class="cert-sign-line"></div>
+            <span>Authorized Signatory</span>
+            <span>Linkworks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1rem;">
+      <a href="{{ url_for('admin_certificates') }}" class="lw-btn lw-btn-secondary">Back to Certificates Admin</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Super Admin",
+      "email": "admin@linkworks.local",
+      "password": "admin123",
+      "role": "admin",
+      "headline": "Platform Administrator",
+      "bio": "",
+      "location": "",
+      "profile_photo": "b882586155ae4057a1a011a682a33ade.jpg"
+    }
+  ],
+  "instructors": [],
+  "courses": [],
+  "posts": [],
+  "certificates": [
+    {
+      "cert_id": "LWCERT-20251121-0001",
+      "student_name": "Velmurugan Kanagaraj",
+      "course_title": "Python Full Stack",
+      "style": "modern_blue",
+      "format": "pdf",
+      "filename": "LWCERT-20251121-0001.pdf",
+      "issued_on": "2025-11-21"
+    },
+    {
+      "cert_id": "LWCERT-20251121-0002",
+      "student_name": "Velmurugan Kanagaraj",
+      "course_title": "Python Full Stack",
+      "style": "classic_gold",
+      "format": "pdf",
+      "filename": "LWCERT-20251121-0002.pdf",
+      "issued_on": "2025-11-21"
+    }
+  ],
+  "enrollments": [],
+  "notifications": [],
+  "next_cert_number": 3
+}

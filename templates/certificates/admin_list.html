@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <h1>Certificates – Admin</h1>
+    <form method="post" class="lw-form">
+      <label>Student Name
+        <input type="text" name="student_name" required>
+      </label>
+      <label>Course Title
+        <input type="text" name="course_title" required>
+      </label>
+      <label>Template Style
+        <select name="style">
+          <option value="modern_blue">Modern Blue</option>
+          <option value="classic_gold">Classic Gold</option>
+        </select>
+      </label>
+      <label>Output Format
+        <select name="format">
+          <option value="pdf">PDF</option>
+          <option value="image">Image (PNG)</option>
+        </select>
+      </label>
+      <div class="lw-form-actions">
+        <button class="lw-btn lw-btn-secondary" type="submit" name="action" value="preview">Preview</button>
+        <button class="lw-btn lw-btn-primary" type="submit" name="action" value="generate">Generate &amp; Save</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="lw-section">
+  <div class="lw-container">
+    <h2>Issued Certificates</h2>
+    <ul class="lw-list-plain">
+      {% for c in certificates %}
+        <li>
+          <strong>{{ c.cert_id }}</strong> – {{ c.student_name }} ({{ c.course_title }})
+          <span class="lw-muted">Style: {{ c.style }}, Format: {{ c.format|upper }}, Date: {{ c.issued_on }}</span>
+          <a href="{{ url_for('download_certificate', cert_id=c.cert_id) }}">Download</a>
+        </li>
+      {% else %}
+        <li>No certificates have been issued yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

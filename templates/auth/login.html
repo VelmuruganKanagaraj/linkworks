@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container lw-auth-page">
+    <div class="lw-auth-card">
+      <h1>Login</h1>
+      <form method="post" class="lw-form">
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" required>
+        </label>
+        <button type="submit" class="lw-btn lw-btn-primary">Login</button>
+      </form>
+      <p class="lw-muted">
+        New here? <a href="{{ url_for('register') }}">Create an account</a>.
+      </p>
+      <p class="lw-muted">
+        Demo admin: admin@linkworks.local / admin123
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

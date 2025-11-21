@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container lw-auth-page">
+    <div class="lw-auth-card">
+      <h1>Register</h1>
+      <form method="post" class="lw-form">
+        <label>Full Name
+          <input type="text" name="name" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" required>
+        </label>
+        <label>Role
+          <select name="role" required>
+            <option value="student">Student</option>
+            <option value="instructor">Instructor</option>
+          </select>
+        </label>
+        <button type="submit" class="lw-btn lw-btn-primary">Create Account</button>
+      </form>
+      <p class="lw-muted">
+        Already have an account? <a href="{{ url_for('login') }}">Login here</a>.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

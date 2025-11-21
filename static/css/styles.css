@@ -1,0 +1,363 @@
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f5f7fb;
+  color: #111827;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.lw-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.lw-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lw-header {
+  background: #111827;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.lw-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lw-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.lw-logo-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.lw-nav {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.lw-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.lw-auth-link {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: #f9fafb;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+}
+
+.lw-main { padding-bottom: 3rem; }
+
+/* Hero */
+.lw-hero {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.lw-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.lw-hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.lw-hero-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.lw-hero-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.14);
+}
+
+/* Buttons */
+.lw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.55rem 1.25rem;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.lw-btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  color: white;
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+}
+
+.lw-btn-secondary {
+  background: white;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+/* Sections & cards */
+.lw-section { padding: 1.5rem 0; }
+.lw-section-muted { background: #e5e7eb; }
+
+.lw-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.lw-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+}
+
+.lw-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: #e0f2fe;
+  color: #0369a1;
+  margin-bottom: 0.4rem;
+}
+
+.lw-muted { font-size: 0.9rem; color: #6b7280; }
+
+.lw-grid-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+/* Forms */
+.lw-form {
+  background: white;
+  padding: 1rem;
+  border-radius: 0.9rem;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lw-form label {
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lw-form input,
+.lw-form textarea,
+.lw-form select {
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.lw-list-plain {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.lw-list-plain li {
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed #e5e7eb;
+  font-size: 0.9rem;
+}
+
+/* Posts */
+.lw-post-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  margin: 0.4rem 0;
+}
+
+/* Stats */
+.lw-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+.lw-stat-card {
+  background: white;
+  border-radius: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+}
+.lw-stat-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.lw-stat-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Certificate preview */
+.cert-preview {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+.cert-inner {
+  width: 900px;
+  height: 550px;
+  background: white;
+  padding: 2rem 3rem;
+  position: relative;
+}
+.cert-preview-modern_blue .cert-inner {
+  border: 6px solid #1e3a8a;
+  background: #eff6ff;
+}
+.cert-preview-classic_gold .cert-inner {
+  border: 8px solid #c28b22;
+  background: #fffbeb;
+}
+.cert-logo {
+  width: 120px;
+  display: block;
+  margin: 0 auto 0.5rem auto;
+}
+.cert-inner h2 {
+  text-align: center;
+  margin: 0.2rem 0 0.8rem;
+}
+.cert-sub,
+.cert-name,
+.cert-body,
+.cert-course {
+  text-align: center;
+}
+.cert-footer {
+  position: absolute;
+  bottom: 2.3rem;
+  left: 3rem;
+  right: 3rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+.cert-sign-line {
+  border-top: 2px solid #111827;
+  width: 200px;
+  margin-left: auto;
+}
+
+/* LinkedIn-style nav */
+.lw-nav-iconbar {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.lw-nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #9ca3af;
+  padding: 0.2rem 0;
+}
+
+.lw-nav-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  margin-bottom: 0.1rem;
+}
+
+.lw-nav-label {
+  font-size: 0.7rem;
+}
+
+.lw-nav-item.is-active .lw-nav-icon,
+.lw-nav-item.is-active .lw-nav-label {
+  color: #f9fafb;
+}
+
+.lw-nav-item.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: -0.2rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #f9fafb;
+}
+
+.lw-nav-badge {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.4rem;
+  background: #ef4444;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  padding: 0 4px;
+}
+
+.lw-nav-avatar,
+.lw-nav-avatar-initial {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  margin-bottom: 0.1rem;
+  background: #1e3a8a;
+  color: #f9fafb;
+  object-fit: cover;
+}
+
+/* Footer */
+.lw-footer {
+  border-top: 1px solid #e5e7eb;
+  padding: 1rem 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+  background: #f9fafb;
+}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-hero">
+  <div class="lw-container lw-hero-grid">
+    <div>
+      <h1>Linkworks – Connect, Learn, and Grow</h1>
+      <p>
+        Linkworks is a digital bridge between students and instructors. Compare course fees, duration,
+        and teaching style, then choose the right mentor for you.
+      </p>
+      <div class="lw-hero-actions">
+        <a href="{{ url_for('courses') }}" class="lw-btn lw-btn-primary">Browse Courses</a>
+        <a href="{{ url_for('instructors') }}" class="lw-btn lw-btn-secondary">Find Instructors</a>
+      </div>
+      {% if not user %}
+      <p class="lw-muted lw-hero-note">
+        New here? <a href="{{ url_for('register') }}">Create a student or instructor account</a>.
+      </p>
+      {% endif %}
+    </div>
+    <div class="lw-hero-card">
+      <h2>Key Features</h2>
+      <ul>
+        <li>✅ Login / Register – Student, Instructor, Admin</li>
+        <li>✅ Instructor courses with subject, fees, and duration</li>
+        <li>✅ Social-style posts with images</li>
+        <li>✅ Profile with bio, location & photo</li>
+        <li>✅ Certificates – PDF & Image</li>
+        <li>✅ Enrollment notifications for instructors</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="lw-section">
+  <div class="lw-container">
+    <h2>Popular Courses</h2>
+    <div class="lw-card-grid">
+      {% for c in courses %}
+        <article class="lw-card lw-course-card" data-search="{{ c.title }} {{ c.tech }} {{ c.instructor_name }}">
+          <h3>{{ c.title }}</h3>
+          <p class="lw-tag">{{ c.tech }} · {{ c.level }}</p>
+          <p>Duration: {{ c.duration_weeks }} weeks</p>
+          <p>Course Fee: ₹{{ c.price }}</p>
+          <p class="lw-muted">Instructor: {{ c.instructor_name }}</p>
+        </article>
+      {% else %}
+        <p>No courses yet. Instructors can create courses from their dashboard.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="lw-section lw-section-muted">
+  <div class="lw-container">
+    <h2>Latest Posts</h2>
+    <div class="lw-card-grid">
+      {% for p in posts %}
+        <article class="lw-card">
+          <h3>{{ p.title }}</h3>
+          <p class="lw-tag">{{ p.subject }}</p>
+          <p class="lw-muted">By {{ p.user_name }} ({{ p.role }}) · {{ p.created_at }}</p>
+          {% if p.image %}
+            <img src="{{ url_for('static', filename='uploads/posts/' ~ p.image) }}" class="lw-post-image" alt="Post image">
+          {% endif %}
+          <p>{{ p.content }}</p>
+        </article>
+      {% else %}
+        <p>No posts yet. Students and instructors can create posts.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

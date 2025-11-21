@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Linkworks – Students & Instructors Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<header class="lw-header">
+  <div class="lw-container lw-flex-between">
+    <div class="lw-logo-group">
+      <img src="{{ url_for('static', filename='img/logo-linkworks.png') }}" class="lw-logo" alt="Linkworks Logo">
+      <span class="lw-logo-text">Linkworks</span>
+    </div>
+
+    <nav class="lw-nav lw-nav-iconbar">
+      <a href="{{ url_for('index') }}" class="lw-nav-item{% if active_page == 'home' %} is-active{% endif %}">
+        <span class="lw-nav-icon">🏠</span>
+        <span class="lw-nav-label">Home</span>
+      </a>
+
+      <a href="{{ url_for('network') }}" class="lw-nav-item{% if active_page == 'network' %} is-active{% endif %}">
+        <span class="lw-nav-icon">👥</span>
+        <span class="lw-nav-label">My Network</span>
+      </a>
+
+      <a href="{{ url_for('jobs') }}" class="lw-nav-item{% if active_page == 'jobs' %} is-active{% endif %}">
+        <span class="lw-nav-icon">💼</span>
+        <span class="lw-nav-label">Jobs</span>
+      </a>
+
+      <a href="{{ url_for('messages') }}" class="lw-nav-item{% if active_page == 'messages' %} is-active{% endif %}">
+        <span class="lw-nav-icon">💬</span>
+        <span class="lw-nav-label">Messaging</span>
+      </a>
+
+      {% if user and user.role == 'instructor' %}
+      <a href="{{ url_for('instructor_notifications') }}" class="lw-nav-item{% if active_page == 'notifications' %} is-active{% endif %}">
+        <span class="lw-nav-icon">🔔</span>
+        {% if unread_notifications and unread_notifications > 0 %}
+          <span class="lw-nav-badge">{{ unread_notifications }}</span>
+        {% endif %}
+        <span class="lw-nav-label">Notifications</span>
+      </a>
+      {% endif %}
+
+      <a href="{{ url_for('about') }}" class="lw-nav-item{% if active_page == 'about' %} is-active{% endif %}">
+        <span class="lw-nav-icon">ℹ️</span>
+        <span class="lw-nav-label">About</span>
+      </a>
+
+      {% if user %}
+      <a href="{{ url_for('profile') }}" class="lw-nav-item{% if active_page == 'profile' %} is-active{% endif %}">
+        {% if user.profile_photo %}
+          <img src="{{ url_for('static', filename='uploads/profiles/' ~ user.profile_photo) }}" class="lw-nav-avatar" alt="Me">
+        {% else %}
+          <span class="lw-nav-avatar lw-nav-avatar-initial">{{ user.name[0]|upper }}</span>
+        {% endif %}
+        <span class="lw-nav-label">Me</span>
+      </a>
+      {% endif %}
+    </nav>
+
+    <div class="lw-auth">
+      {% if not user %}
+        <a href="{{ url_for('login') }}" class="lw-auth-link">Login</a>
+        <a href="{{ url_for('register') }}" class="lw-auth-link">Register</a>
+      {% endif %}
+      {% if user and user.role == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}" class="lw-auth-link">Admin</a>
+        <a href="{{ url_for('admin_certificates') }}" class="lw-auth-link">Certificates</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="lw-main">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="lw-container lw-flash-container">
+        {% for msg in messages %}
+          <div class="lw-flash">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="lw-footer">
+  <div class="lw-container">
+    <p>© 2025 Linkworks. A bridge between students and instructors.</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container lw-grid-two">
+    <div class="lw-card">
+      <h1>My Profile</h1>
+      <form method="post" enctype="multipart/form-data" class="lw-form">
+        <label>Name
+          <input type="text" name="name" value="{{ user.name }}" required>
+        </label>
+        <label>Headline
+          <input type="text" name="headline" value="{{ user.headline }}">
+        </label>
+        <label>Location
+          <input type="text" name="location" value="{{ user.location }}">
+        </label>
+        <label>Bio
+          <textarea name="bio" rows="4">{{ user.bio }}</textarea>
+        </label>
+        <label>Profile Photo
+          <input type="file" name="profile_photo" accept="image/*">
+        </label>
+        <button type="submit" class="lw-btn lw-btn-primary">Save Profile</button>
+      </form>
+    </div>
+    <div>
+      <div class="lw-card">
+        <h2>Profile Preview</h2>
+        <div class="lw-profile-header">
+          {% if user.profile_photo %}
+            <img src="{{ url_for('static', filename='uploads/profiles/' ~ user.profile_photo) }}" class="lw-avatar" alt="Profile photo">
+          {% else %}
+            <div class="lw-avatar lw-avatar-initial">
+              {{ user.name[0]|upper }}
+            </div>
+          {% endif %}
+          <div>
+            <h3>{{ user.name }}</h3>
+            <p class="lw-muted">{{ user.headline or 'No headline yet' }}</p>
+            <p class="lw-muted">{{ user.location or 'Location not set' }}</p>
+          </div>
+        </div>
+        <p>{{ user.bio or 'Write something about yourself in the bio section.' }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

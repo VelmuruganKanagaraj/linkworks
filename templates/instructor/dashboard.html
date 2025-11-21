@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <h1>Instructor Dashboard</h1>
+    <p class="lw-muted">
+      Welcome, {{ instructor.name }}. Create courses and see who enrolled.
+    </p>
+
+    <div class="lw-grid-two">
+      <div>
+        <h2>Create Course</h2>
+        <form action="{{ url_for('instructor_add_course') }}" method="post" class="lw-form">
+          <label>Course Title
+            <input type="text" name="title" required>
+          </label>
+          <label>Subject / Technology
+            <input type="text" name="tech" required>
+          </label>
+          <label>Level
+            <input type="text" name="level" placeholder="Beginner / Intermediate / Advanced" required>
+          </label>
+          <label>Duration (weeks)
+            <input type="number" name="duration_weeks" required>
+          </label>
+          <label>Course Fee (₹)
+            <input type="number" name="price" required>
+          </label>
+          <label>Description
+            <textarea name="description" rows="3" required></textarea>
+          </label>
+          <label>Live class link (optional)
+            <input type="text" name="live_link" placeholder="Zoom / Google Meet link">
+          </label>
+          <label>Schedule (optional)
+            <input type="text" name="live_schedule" placeholder="Sat & Sun, 7–9 PM IST">
+          </label>
+          <button type="submit" class="lw-btn lw-btn-primary">Create Course</button>
+        </form>
+      </div>
+      <div>
+        <h2>Your Recent Posts</h2>
+        <ul class="lw-list-plain">
+          {% for p in posts %}
+            <li><strong>{{ p.title }}</strong> – {{ p.subject }} <span class="lw-muted">({{ p.created_at }})</span></li>
+          {% else %}
+            <li>You have not created any posts yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <hr class="lw-divider">
+
+    <div class="lw-grid-two">
+      <div>
+        <h2>Your Courses</h2>
+        <ul class="lw-list-plain">
+          {% for c in courses %}
+            <li>
+              <strong>{{ c.title }}</strong> – {{ c.tech }}
+              <span class="lw-muted">₹{{ c.price }}, {{ c.duration_weeks }} weeks</span>
+            </li>
+          {% else %}
+            <li>You have not created any courses yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Latest Enrollments</h2>
+        <ul class="lw-list-plain">
+          {% for e in enrollments %}
+            <li>
+              <strong>{{ e.student_name }}</strong> enrolled for <strong>{{ e.course_title }}</strong>
+              <span class="lw-muted">({{ e.student_email }} · {{ e.date }})</span>
+            </li>
+          {% else %}
+            <li>No enrollments yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

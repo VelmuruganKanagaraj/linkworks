@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <h1>Instructors</h1>
+    <div class="lw-card-grid">
+      {% for inst in instructors %}
+        <article class="lw-card">
+          <h2>{{ inst.name }}</h2>
+          <p class="lw-tag">{{ inst.tech or 'Skill not set yet' }}</p>
+          {% if inst.price_per_course %}
+            <p>Typical fee: ₹{{ inst.price_per_course }}</p>
+          {% endif %}
+          {% if inst.duration_weeks %}
+            <p>Typical duration: {{ inst.duration_weeks }} weeks</p>
+          {% endif %}
+          <p>{{ inst.bio }}</p>
+        </article>
+      {% else %}
+        <p>No instructors yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

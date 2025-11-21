@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <h1>Admin Dashboard</h1>
+    <div class="lw-stats-grid">
+      <div class="lw-stat-card"><span class="lw-stat-label">Users</span><span class="lw-stat-value">{{ stats.total_users }}</span></div>
+      <div class="lw-stat-card"><span class="lw-stat-label">Students</span><span class="lw-stat-value">{{ stats.total_students }}</span></div>
+      <div class="lw-stat-card"><span class="lw-stat-label">Instructors</span><span class="lw-stat-value">{{ stats.total_instructors }}</span></div>
+      <div class="lw-stat-card"><span class="lw-stat-label">Courses</span><span class="lw-stat-value">{{ stats.total_courses }}</span></div>
+      <div class="lw-stat-card"><span class="lw-stat-label">Posts</span><span class="lw-stat-value">{{ stats.total_posts }}</span></div>
+      <div class="lw-stat-card"><span class="lw-stat-label">Certificates</span><span class="lw-stat-value">{{ stats.total_certs }}</span></div>
+      <div class="lw-stat-card"><span class="lw-stat-label">Enrollments</span><span class="lw-stat-value">{{ stats.total_enrollments }}</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

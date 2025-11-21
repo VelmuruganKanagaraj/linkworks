@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="lw-section">
+  <div class="lw-container">
+    <div class="lw-flex-between">
+      <h1>Posts</h1>
+      {% if user %}
+        <a href="{{ url_for('create_post') }}" class="lw-btn lw-btn-primary">Create Post</a>
+      {% endif %}
+    </div>
+    <div class="lw-card-grid">
+      {% for p in posts %}
+        <article class="lw-card">
+          <h2>{{ p.title }}</h2>
+          <p class="lw-tag">{{ p.subject }}</p>
+          <p class="lw-muted">By {{ p.user_name }} ({{ p.role }}) · {{ p.created_at }}</p>
+          {% if p.image %}
+            <img src="{{ url_for('static', filename='uploads/posts/' ~ p.image) }}" class="lw-post-image" alt="Post image">
+          {% endif %}
+          <p>{{ p.content }}</p>
+        </article>
+      {% else %}
+        <p>No posts yet. Be the first to create one!</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
